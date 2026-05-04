@@ -1,0 +1,101 @@
+// Prisma schema for "오늘 뭐 입지"
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+// ===== Enums =====
+
+enum Category {
+  TOP
+  BOTTOM
+  OUTER
+  SHOES
+  BAG
+  ACCESSORY
+}
+
+enum Season {
+  SS
+  FW
+  ALL
+}
+
+// ===== Models =====
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  displayName  String?  @map("display_name")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  clothingItems ClothingItem[]
+  outfits       Outfit[]
+
+  @@map("users")
+}
+
+model ClothingItem {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  imageUrl    String    @map("image_url")
+  name        String
+  category    Category
+  subCategory String?   @map("sub_category")
+  color       String?
+  season      Season    @default(ALL)
+  moodTags    String[]  @default([]) @map("mood_tags")
+  // pgvector for similarity search (1536 dims for text-embedding-3-small)
+  // embedding   Unsupported("vector(1536)")?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user           User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitItems    OutfitItem[]
+
+  @@index([userId, category])
+  @@map("clothing_items")
+}
+
+model Outfit {
+  id                 String    @id @default(uuid())
+  userId             String    @map("user_id")
+  title              String
+  description        String?
+  contextTags        String[]  @default([]) @map("context_tags")
+  generatedImageUrl  String?   @map("generated_image_url")
+  isBookmarked       Boolean   @default(false) @map("is_bookmarked")
+  wornAt             DateTime? @map("worn_at") @db.Date
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitItems OutfitItem[]
+
+  @@index([userId, wornAt])
+  @@map("outfits")
+}
+
+// Junction table for Outfit <-> ClothingItem (M:N)
+model OutfitItem {
+  outfitId       String @map("outfit_id")
+  clothingItemId String @map("clothing_item_id")
+  // role within the outfit (e.g., "outer", "top") for layout/display
+  role           String?
+
+  outfit       Outfit       @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  clothingItem ClothingItem @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+
+  @@id([outfitId, clothingItemId])
+  @@map("outfit_items")
+}

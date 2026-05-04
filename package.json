@@ -1,0 +1,31 @@
+{
+  "name": "ootd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "오늘 뭐 입지 — 모노레포",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:backend": "turbo run dev --filter=@ootd/backend",
+    "dev:native": "turbo run dev --filter=@ootd/native",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.2.0",
+    "typescript": "~5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.1.0",
+      "react-native": "0.81.5",
+      "react-native-worklets": "~0.8.1"
+    }
+  }
+}

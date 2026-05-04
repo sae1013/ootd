@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "오늘 뭐 입지",
+    "slug": "ootd-native",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "outfit",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F1EA"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ootd.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "옷을 등록하기 위해 카메라를 사용합니다.",
+        "NSPhotoLibraryUsageDescription": "옷장에 추가할 사진을 선택할 수 있게 해주세요.",
+        "NSLocationWhenInUseUsageDescription": "오늘 날씨에 맞는 코디를 추천하기 위해 위치를 사용합니다."
+      }
+    },
+    "android": {
+      "package": "com.ootd.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F1EA"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "옷장에 추가할 사진을 선택할 수 있게 해주세요.",
+          "cameraPermission": "옷을 등록하기 위해 카메라를 사용합니다."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "오늘 날씨에 맞는 코디를 추천하기 위해 위치를 사용합니다."
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiBaseUrl": "http://localhost:3000/api"
+    }
+  }
+}
