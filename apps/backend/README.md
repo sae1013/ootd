@@ -22,8 +22,8 @@ npm run start:dev
 ```
 
 서버 실행 후:
-- API: http://localhost:3000/api
-- Swagger 문서: http://localhost:3000/docs
+- API: http://localhost:8000/api
+- Swagger 문서: http://localhost:8000/docs
 
 ## 모듈 구조
 

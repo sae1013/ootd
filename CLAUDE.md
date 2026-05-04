@@ -31,8 +31,8 @@ ootd/
 | 명령 | 설명 |
 |---|---|
 | `pnpm dev` | 모든 앱 동시 실행 (turbo) |
-| `pnpm dev:backend` | NestJS dev 서버 (http://localhost:3000) |
-| `pnpm dev:native` | Expo dev 서버 |
+| `pnpm dev:backend` | NestJS dev 서버 (http://localhost:8000) |
+| `pnpm dev:native` | Expo dev 서버 (http://localhost:3000) |
 | `pnpm --filter @ootd/shared-types build` | 공유 타입 빌드 |
 | `pnpm --filter @ootd/backend prisma migrate dev` | DB 마이그레이션 |
 | `pnpm --filter @ootd/native dlx expo-doctor` | Expo 진단 |

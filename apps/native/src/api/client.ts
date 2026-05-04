@@ -5,7 +5,7 @@ import Constants from 'expo-constants';
 const baseURL =
   process.env.EXPO_PUBLIC_API_BASE_URL ??
   (Constants.expoConfig?.extra?.apiBaseUrl as string) ??
-  'http://localhost:3000/api';
+  'http://localhost:8000/api';
 
 export const api = axios.create({
   baseURL,

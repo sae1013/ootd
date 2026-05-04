@@ -15,7 +15,7 @@ export class StorageService {
     this.driver = config.get<string>('storage.driver') ?? 'local';
     this.localPath = config.get<string>('storage.localPath') ?? './uploads';
     this.publicBaseUrl =
-      config.get<string>('storage.publicBaseUrl') ?? 'http://localhost:3000/uploads';
+      config.get<string>('storage.publicBaseUrl') ?? 'http://localhost:8000/uploads';
   }
 
   /**
