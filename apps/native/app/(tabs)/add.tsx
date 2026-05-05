@@ -6,27 +6,28 @@ import { router } from 'expo-router';
 import { Button } from '@/components/common/Button';
 import { pickAndCompressImage, takePhotoAndCompress } from '@/hooks/useImagePicker';
 import { useCreateClothing } from '@/hooks/useCloset';
+import { uploadImageToS3 } from '@/services/uploadImage';
+
+type Picked = { uri: string; name: string; type: 'image/jpeg' | 'image/png' | 'image/webp' };
 
 export default function Add() {
-  const [picked, setPicked] = useState<{ uri: string; name: string; type: string } | null>(null);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const [uploading, setUploading] = useState(false);
   const create = useCreateClothing();
 
   const handleUpload = async () => {
     if (!picked) return;
-    const formData = new FormData();
-    // RN 환경에선 fetch 호환을 위해 이렇게 캐스팅
-    formData.append('image', {
-      uri: picked.uri,
-      name: picked.name,
-      type: picked.type,
-    } as unknown as Blob);
-
+    setUploading(true);
     try {
-      await create.mutateAsync(formData);
+      const imageKey = await uploadImageToS3({ uri: picked.uri, contentType: picked.type });
+      await create.mutateAsync({ imageKey });
       Alert.alert('등록 완료', 'AI가 분석해서 옷장에 추가했어요');
       router.replace('/(tabs)/closet');
     } catch (e) {
-      Alert.alert('오류', '업로드에 실패했어요');
+      const msg = e instanceof Error ? e.message : '업로드에 실패했어요';
+      Alert.alert('오류', msg);
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -74,7 +75,7 @@ export default function Add() {
           fullWidth
           onPress={handleUpload}
           disabled={!picked}
-          loading={create.isPending}
+          loading={uploading || create.isPending}
         >
           옷장에 추가
         </Button>

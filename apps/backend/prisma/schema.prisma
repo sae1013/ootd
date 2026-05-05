@@ -29,6 +29,13 @@ enum Season {
   ALL
 }
 
+enum WeeklyGenerationStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
 // ===== Models =====
 
 model User {
@@ -41,8 +48,26 @@ model User {
 
   clothingItems ClothingItem[]
   outfits       Outfit[]
+  weeklyJobs    WeeklyGenerationJob[]
 
   @@map("users")
+}
+
+model WeeklyGenerationJob {
+  id         String                 @id @default(uuid())
+  userId     String                 @map("user_id")
+  status     WeeklyGenerationStatus @default(PENDING)
+  progress   Int                    @default(0)
+  total      Int                    @default(5)
+  error      String?
+  createdAt  DateTime               @default(now()) @map("created_at")
+  updatedAt  DateTime               @updatedAt @map("updated_at")
+  finishedAt DateTime?              @map("finished_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("weekly_generation_jobs")
 }
 
 model ClothingItem {
@@ -76,6 +101,8 @@ model Outfit {
   generatedImageUrl  String?   @map("generated_image_url")
   isBookmarked       Boolean   @default(false) @map("is_bookmarked")
   wornAt             DateTime? @map("worn_at") @db.Date
+  // 이번주 출근룩처럼 "예정된 날" — wornAt(실제 입은 날)과 분리
+  scheduledFor       DateTime? @map("scheduled_for") @db.Date
   createdAt          DateTime  @default(now()) @map("created_at")
   updatedAt          DateTime  @updatedAt @map("updated_at")
 
@@ -83,6 +110,7 @@ model Outfit {
   outfitItems OutfitItem[]
 
   @@index([userId, wornAt])
+  @@index([userId, scheduledFor])
   @@map("outfits")
 }
 

@@ -14,6 +14,7 @@ export interface Outfit {
   generatedImageUrl?: string | null;
   isBookmarked: boolean;
   wornAt?: string | null;
+  scheduledFor?: string | null;
   createdAt: string;
   updatedAt: string;
   outfitItems: OutfitItem[];
@@ -31,5 +32,24 @@ export interface CreateOutfitInput {
   description?: string;
   itemIds: string[];
   contextTags?: string[];
-  generatedImageUrl?: string;
+  imageKey?: string;
+}
+
+export interface GeneratedOutfitImage {
+  imageKey: string;
+  imageUrl: string;
+}
+
+export type WeeklyGenerationStatus = 'PENDING' | 'RUNNING' | 'COMPLETED' | 'FAILED';
+
+export interface WeeklyGenerationJob {
+  id: string;
+  userId: string;
+  status: WeeklyGenerationStatus;
+  progress: number;
+  total: number;
+  error?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  finishedAt?: string | null;
 }

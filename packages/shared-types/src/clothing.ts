@@ -16,10 +16,22 @@ export interface ClothingItem {
 }
 
 export interface CreateClothingInput {
+  imageKey: string;
   name?: string;
   category?: Category;
   subCategory?: string;
   color?: string;
   season?: Season;
   moodTags?: string[];
+}
+
+export interface CreateUploadUrlInput {
+  contentType: 'image/jpeg' | 'image/png' | 'image/webp';
+}
+
+export interface PresignedUpload {
+  uploadUrl: string;
+  key: string;
+  publicUrl: string;
+  expiresIn: number;
 }

@@ -22,8 +22,8 @@ export class CreateOutfitDto {
   @IsString({ each: true })
   contextTags?: string[];
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'ootd/outfits/abc.png', description: '/recommend/image 가 반환한 imageKey' })
   @IsOptional()
   @IsString()
-  generatedImageUrl?: string;
+  imageKey?: string;
 }

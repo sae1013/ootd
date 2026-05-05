@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { closetApi } from '@/api/closet';
-import { Category } from '@/types/clothing';
+import { Category, CreateClothingInput } from '@/types/clothing';
 
 export function useCloset(category?: Category) {
   return useQuery({
@@ -20,7 +20,7 @@ export function useClothingItem(id: string) {
 export function useCreateClothing() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (formData: FormData) => closetApi.create(formData),
+    mutationFn: (input: CreateClothingInput) => closetApi.create(input),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['closet'] }),
   });
 }

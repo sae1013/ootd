@@ -1,5 +1,11 @@
 import { api } from './client';
-import { ClothingItem, Category } from '@/types/clothing';
+import {
+  ClothingItem,
+  Category,
+  CreateClothingInput,
+  CreateUploadUrlInput,
+  PresignedUpload,
+} from '@/types/clothing';
 
 export const closetApi = {
   list: (category?: Category) =>
@@ -10,12 +16,13 @@ export const closetApi = {
   get: (id: string) =>
     api.get<ClothingItem>(`/clothing/${id}`).then((r) => r.data),
 
-  create: (formData: FormData) =>
+  createUploadUrl: (input: CreateUploadUrlInput) =>
     api
-      .post<ClothingItem>('/clothing', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
+      .post<PresignedUpload>('/clothing/upload-url', input)
       .then((r) => r.data),
+
+  create: (input: CreateClothingInput) =>
+    api.post<ClothingItem>('/clothing', input).then((r) => r.data),
 
   remove: (id: string) =>
     api.delete<void>(`/clothing/${id}`).then((r) => r.data),

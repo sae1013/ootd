@@ -1,5 +1,7 @@
 import '../global.css';
 import { useEffect } from 'react';
+// 진단: Hermes 엔진 확인. Hermes 면 'object', JSC 면 'undefined'.
+console.log('[engine] HermesInternal =', typeof (globalThis as any).HermesInternal);
 import { Stack } from 'expo-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';

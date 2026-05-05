@@ -5,5 +5,6 @@ import { RecommendService } from './recommend.service';
 @Module({
   controllers: [RecommendController],
   providers: [RecommendService],
+  exports: [RecommendService],
 })
 export class RecommendModule {}

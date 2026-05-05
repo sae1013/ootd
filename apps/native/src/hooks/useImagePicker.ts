@@ -1,12 +1,18 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 
+export type PickedImage = {
+  uri: string;
+  name: string;
+  type: 'image/jpeg' | 'image/png' | 'image/webp';
+};
+
 /**
  * 갤러리에서 이미지 선택 → 1024px / JPEG 80% 압축 → 업로드 가능한 형태 반환
  */
-export async function pickAndCompressImage() {
+export async function pickAndCompressImage(): Promise<PickedImage | null> {
   const result = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    mediaTypes: ['images'],
     quality: 1,
   });
 
@@ -25,7 +31,7 @@ export async function pickAndCompressImage() {
   };
 }
 
-export async function takePhotoAndCompress() {
+export async function takePhotoAndCompress(): Promise<PickedImage | null> {
   const perm = await ImagePicker.requestCameraPermissionsAsync();
   if (!perm.granted) return null;
 

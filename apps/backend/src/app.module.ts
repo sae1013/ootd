@@ -8,6 +8,7 @@ import { OutfitsModule } from './outfits/outfits.module';
 import { RecommendModule } from './recommend/recommend.module';
 import { OpenAIModule } from './openai/openai.module';
 import { StorageModule } from './storage/storage.module';
+import { HealthModule } from './health/health.module';
 import configuration from './config/configuration';
 
 @Module({
@@ -24,6 +25,7 @@ import configuration from './config/configuration';
     ClothingModule,
     OutfitsModule,
     RecommendModule,
+    HealthModule,
   ],
 })
 export class AppModule {}

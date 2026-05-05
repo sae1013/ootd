@@ -1,13 +1,20 @@
-import { Tabs } from 'expo-router';
+import { Tabs, router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
 
 /**
  * 시안 2 — 하단 네비게이션
- * 홈 / 옷장 / +(FAB) / 캘린더 / 마이페이지
+ * 5탭 구성 — + 버튼이 정중앙:
+ *   홈 / 옷장 / + / 코디 / 마이페이지
+ *
+ * 캘린더 탭은 파일 보존 + href:null로 노출만 숨김 — 후속 기능 확장 시 부활
  */
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+  // 홈 인디케이터(노치 디바이스) 안전 영역 + 기본 여백
+  const bottomPad = Math.max(insets.bottom, 8) + 8;
+
   return (
     <Tabs
       screenOptions={{
@@ -17,8 +24,8 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 80,
-          paddingBottom: 20,
+          height: 60 + bottomPad,
+          paddingBottom: bottomPad,
           paddingTop: 8,
         },
       }}
@@ -54,10 +61,10 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="calendar"
+        name="outfits"
         options={{
-          title: '캘린더',
-          tabBarIcon: ({ color }) => <TabIcon emoji="📅" color={color} />,
+          title: '코디',
+          tabBarIcon: ({ color }) => <TabIcon emoji="👗" color={color} />,
         }}
       />
       <Tabs.Screen
@@ -67,6 +74,8 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => <TabIcon emoji="👤" color={color} />,
         }}
       />
+      {/* 후속 기능 확장 대비 — 라우트는 살려두되 탭 바에서는 숨김 */}
+      <Tabs.Screen name="calendar" options={{ href: null }} />
     </Tabs>
   );
 }

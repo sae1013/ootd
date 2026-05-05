@@ -21,6 +21,7 @@
     "date-fns": "^4.1.0",
     "expo": "~54.0.34",
     "expo-constants": "~18.0.13",
+    "expo-file-system": "^19.0.22",
     "expo-image": "~3.0.11",
     "expo-image-manipulator": "~14.0.8",
     "expo-image-picker": "~17.0.11",
@@ -50,7 +51,9 @@
   },
   "expo": {
     "install": {
-      "exclude": ["react-native-worklets"]
+      "exclude": [
+        "react-native-worklets"
+      ]
     }
   },
   "private": true

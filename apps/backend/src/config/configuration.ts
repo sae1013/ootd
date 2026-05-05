@@ -12,10 +12,10 @@ export default () => ({
     visionModel: process.env.OPENAI_VISION_MODEL ?? 'gpt-4o',
     textModel: process.env.OPENAI_TEXT_MODEL ?? 'gpt-4o-mini',
     imageModel: process.env.OPENAI_IMAGE_MODEL ?? 'gpt-image-1',
+    // 출근룩 추천 시 LLM 큐레이션 사용 여부 (true|false). 기본 true.
+    useCuration: process.env.OPENAI_USE_CURATION,
   },
   storage: {
-    driver: process.env.STORAGE_DRIVER ?? 'local',
-    localPath: process.env.STORAGE_LOCAL_PATH ?? './uploads',
     publicBaseUrl: process.env.STORAGE_PUBLIC_BASE_URL,
     s3: {
       endpoint: process.env.S3_ENDPOINT,

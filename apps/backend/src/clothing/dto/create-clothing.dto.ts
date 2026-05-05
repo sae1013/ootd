@@ -1,8 +1,13 @@
-import { IsArray, IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Category, Season } from '@prisma/client';
 
 export class CreateClothingDto {
+  @ApiProperty({ example: 'clothing/abc-123.jpg', description: 'presigned upload 후 받은 S3 object key' })
+  @IsString()
+  @IsNotEmpty()
+  imageKey!: string;
+
   @ApiPropertyOptional({ example: '크림 라운드 니트' })
   @IsOptional()
   @IsString()
